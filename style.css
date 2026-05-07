@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0d0d1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1rem;
+    gap: 2rem;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: #e63535;
+}
+
+/* ── Campo de busca ── */
+.busca {
+    display: flex;
+    background: #1a1a2e;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 440px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.busca:focus-within {
+    border-color: rgba(230, 53, 53, 0.5);
+    box-shadow: 0 0 0 3px rgba(230, 53, 53, 0.12);
+}
+
+.busca input {
+    flex: 1;
+    padding: 0.85rem 1.25rem;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #fff;
+}
+
+.busca input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.busca button {
+    margin: 6px;
+    padding: 0 1.4rem;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    background: #e63535;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.busca button:hover {
+    background: #c92a2a;
+}
+
+.busca button:active {
+    transform: scale(0.97);
+}
+
+/* ── Mensagem de erro ── */
+.erro {
+    color: #ff7b7b;
+    font-size: 13px;
+    background: rgba(230, 53, 53, 0.1);
+    border: 1px solid rgba(230, 53, 53, 0.2);
+    padding: 7px 16px;
+    border-radius: 10px;
+    display: none;
+}
+
+.erro.visivel {
+    display: block;
+}
+
+/* ── Card do Pokémon ── */
+.card {
+    display: none;
+    background: #111827;
+    border-radius: 24px;
+    padding: 1.75rem;
+    align-items: center;
+    gap: 1.75rem;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    animation: aparecer 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 40px solid rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+}
+
+.card.visivel {
+    display: flex;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Imagem ── */
+.card img {
+    width: 120px;
+    height: 120px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 8px;
+}
+
+/* ── Informações ── */
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.info #numero {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.25);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.info h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: #fff;
+    line-height: 1.15;
+}
+
+/* ── Tipos ── */
+#tipos {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.tipo {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.tipo-fire {
+    background: rgba(255, 107, 53, 0.15);
+    color: #ff9068;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+.tipo-water {
+    background: rgba(79, 172, 254, 0.15);
+    color: #7fc8ff;
+    border: 1px solid rgba(79, 172, 254, 0.3);
+}
+
+.tipo-grass {
+    background: rgba(67, 233, 123, 0.15);
+    color: #6feba0;
+    border: 1px solid rgba(67, 233, 123, 0.3);
+}
+
+.tipo-electric {
+    background: rgba(249, 202, 36, 0.15);
+    color: #fce05b;
+    border: 1px solid rgba(249, 202, 36, 0.3);
+}
+
+.tipo-psychic {
+    background: rgba(247, 127, 191, 0.15);
+    color: #f9a8d4;
+    border: 1px solid rgba(247, 127, 191, 0.3);
+}
+
+.tipo-ice {
+    background: rgba(103, 232, 249, 0.15);
+    color: #a5f3fc;
+    border: 1px solid rgba(103, 232, 249, 0.3);
+}
+
+.tipo-dragon {
+    background: rgba(129, 140, 248, 0.15);
+    color: #a5b4fc;
+    border: 1px solid rgba(129, 140, 248, 0.3);
+}
+
+.tipo-dark {
+    background: rgba(107, 114, 128, 0.15);
+    color: #9ca3af;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.tipo-fairy {
+    background: rgba(244, 114, 182, 0.15);
+    color: #fbcfe8;
+    border: 1px solid rgba(244, 114, 182, 0.3);
+}
+
+.tipo-normal {
+    background: rgba(156, 163, 175, 0.15);
+    color: #d1d5db;
+    border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+.tipo-fighting {
+    background: rgba(251, 146, 60, 0.15);
+    color: #fdba74;
+    border: 1px solid rgba(251, 146, 60, 0.3);
+}
+
+.tipo-poison {
+    background: rgba(192, 132, 252, 0.15);
+    color: #d8b4fe;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+}
+
+.tipo-ground {
+    background: rgba(212, 169, 106, 0.15);
+    color: #e5c79a;
+    border: 1px solid rgba(212, 169, 106, 0.3);
+}
+
+.tipo-flying {
+    background: rgba(147, 197, 253, 0.15);
+    color: #bfdbfe;
+    border: 1px solid rgba(147, 197, 253, 0.3);
+}
+
+.tipo-bug {
+    background: rgba(163, 230, 53, 0.15);
+    color: #c6f06e;
+    border: 1px solid rgba(163, 230, 53, 0.3);
+}
+
+.tipo-rock {
+    background: rgba(168, 162, 158, 0.15);
+    color: #d6d3d1;
+    border: 1px solid rgba(168, 162, 158, 0.3);
+}
+
+.tipo-ghost {
+    background: rgba(124, 58, 237, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.tipo-steel {
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* ── Stats ── */
+#stats {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.28);
+    width: 88px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.stat-barra-fundo {
+    flex: 1;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.stat-barra {
+    height: 100%;
+    border-radius: 99px;
+    background: #e63535;
+    transition: width 0.6s ease;
+}
+
+.stat-valor {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    font-size: 11px;
+    width: 28px;
+    text-align: right;
+}
